@@ -176,6 +176,7 @@ Se a resposta for sim para ambas perguntas, quase certamente você pode usar Two
     Problemas que envolvem Two Pointers podem precisar de outras técnicas, como Busca Binária ou Soma de Prefixo. Considere isso quando estiver resolvendo os problemas abaixo.
 
 - <a href="https://cses.fi/problemset/task/1640" target="_blank">CSES - Sum of Two Values</a>
+- <a href="https://cses.fi/problemset/task/1090/" target="_blank">CSES - Ferris Wheel</a>
 - <a href="https://cses.fi/problemset/task/3420" target="_blank">CSES - Distinct Values Subarrays</a>
 - <a href="https://cses.fi/problemset/task/2428" target="_blank">CSES - Distinct Values Subarrays II</a>
 - <a href="https://codeforces.com/contest/2000/problem/D" target="_blank">Codeforces - Right Left Wrong</a>
