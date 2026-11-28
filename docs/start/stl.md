@@ -43,8 +43,8 @@ Nas estruturas de dados que aqui serão passadas e em todas as outras que existe
 
 Aqui vamos falar de algumas funções que acabam aparecendo na maioria das estruturas de dados que temos na STL que são relevantes em competições de programação. Elas fazem a mesma coisa em todas as estruturas onde existem e tem a mesma complexidade nelas também. As únicas exceções são $\texttt{stack}$, $\texttt{queue}$ e $\texttt{priority_queue}$, que só possuem $\texttt{size}$ e $\texttt{empty}$ dentre as funções abaixo, já que nelas só se acessa as extremidades da estrutura.
 
-+ $\texttt{size}$: Função que retorna a quantidade de elementos na estrutura em complexidade constante $\mathcal{O(1)}$.
-+ $\texttt{empty}$: Retorna $0$ se há algum elemento na estrutura. Retorna $1$ caso contrário. Complexidade $\mathcal{O(1)}$.
++ $\texttt{size}$: Função que retorna a quantidade de elementos na estrutura em complexidade constante $\mathcal{O}(1)$.
++ $\texttt{empty}$: Retorna $0$ se há algum elemento na estrutura. Retorna $1$ caso contrário. Complexidade $\mathcal{O}(1)$.
 + $\texttt{clear}$: Remove todos os elementos da estrutura. Complexidade $\mathcal{O}(N)$, onde $N$ é a quantidade de elementos. Não existe em $\texttt{stack}$, $\texttt{queue}$ e $\texttt{priority_queue}$.
 + $\texttt{begin}$ / $\texttt{end}$: Retornam o iterador para o primeiro elemento e o iterador para a posição logo após o último, respectivamente. São usados em algoritmos como $\texttt{sort}$ e $\texttt{reverse}$. Complexidade constante $\mathcal{O}(1)$. Não existem em $\texttt{stack}$, $\texttt{queue}$ e $\texttt{priority_queue}$, pois nelas só se acessa as extremidades.
 
