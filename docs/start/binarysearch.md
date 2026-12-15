@@ -1,14 +1,14 @@
 # Busca Binária
 
-## Aula Relacionada Recomendada:
+## Aula relacionada recomendada
 
 <figure markdown="span" class="left-caption">
   <iframe width="560" height="315" src="https://www.youtube.com/embed/s9W9zJrcrzY?si=XCASUjVSUhgB-4PC" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-  <figcaption>Cŕeditos: Canal Maratona UFMG.</figcaption>
+  <figcaption>Créditos: Canal Maratona UFMG.</figcaption>
 </figure>
 
 ## Motivação
-Pense no seguinte problema
+Pense no seguinte problema:
 
 > Uma fábrica possui \(n \) máquinas que podem ser utilizadas para fabricar produtos. Seu objetivo é produzir um total de \(t \) produtos.
 
@@ -35,7 +35,7 @@ Uma possível implementação dessa busca é a seguinte:
 ```cpp title="search.cpp" linenums="1"
 for (int i = 0; i < N; i++) {
   if (array[i] == x) {
-    // elemento x encontrado no indice i;
+    // elemento x encontrado no índice i;
     cout << "ELEMENTO ENCONTRADO!\n";
     break;
   }
@@ -47,7 +47,7 @@ No entanto, há uma propriedade interessante: se os elementos do vetor estiverem
 
 Na busca binária, escolhemos o elemento do meio do intervalo e, a cada iteração, decidimos se o próximo intervalo de busca ficará à direita ou à esquerda desse ponto, com base no valor do elemento que buscamos.
 
-A ideia pode ser vizualizada a seguir:
+A ideia pode ser visualizada a seguir:
 
 <div class="slider-wrapper">
   <!-- área de slides -->
@@ -97,7 +97,7 @@ int main() {
   vector<int> a(n);
   for (int i = 0; i < n; i++) cin >> a[i]; // O(n)
 
-  // ordenamos o vetor para que seja possível aplicar a búsca binária
+  // ordenamos o vetor para que seja possível aplicar a busca binária
   sort(a.begin(), a.end()); // O(n log n)
 
   while(q--) {
@@ -105,7 +105,7 @@ int main() {
     int x; cin >> x;
 
     // inicialmente nosso espaço de busca é todo o array.
-    // iniciamos find com false para que possamos identifcar facilmente  
+    // iniciamos find com false para que possamos identificar facilmente  
     // o caso em que o elemento não existe no array.
     int left = 0, right = n - 1;
     bool find = false;
@@ -136,7 +136,7 @@ Considere uma função booleana \(f(x) \). Em problemas desse tipo, queremos det
 
 Ou seja: 
 
-Para funções **crescente**, existe um ponto de corte \(x'\) tal que
+Para funções **crescentes**, existe um ponto de corte \(x'\) tal que
 
 $$
   f(x) =
@@ -146,7 +146,7 @@ $$
   \end{cases}
 $$
 
-Para funções **decrescente**, o padrão é análogo, mas com os valores invertidos:
+Para funções **decrescentes**, o padrão é análogo, mas com os valores invertidos:
 
 $$
   f(x) =
@@ -166,7 +166,7 @@ Podemos converter isso em um **problema de minimização** definindo uma funçã
 $$
   f(X, t) = 
   \begin{cases}
-  \mathtt{true}, & \text X\text{ segundos é suficiente produzir pelo menos }t\text{ produtos}.\\
+  \mathtt{true}, & \text X\text{ segundos são suficientes para produzir pelo menos }t\text{ produtos}.\\
   \mathtt{false}, & \text{caso contrário}.
   \end{cases}
 $$
@@ -265,7 +265,7 @@ int n, t;
 vector<int> a;
 
 /**
-  * Verifica se m segundos é suficiente para produzir
+  * Verifica se m segundos são suficientes para produzir
   * pelo menos t produtos
   * @param m quantidade de segundos
   * @return true caso a quantidade m de segundos seja suficiente para 
@@ -285,9 +285,9 @@ int main() {
   ios::sync_with_stdio(false);
   cin.tie(nullptr);
  
-  int t = 1;
-  // cin >> t;
-  while(t--) {
+  int tests = 1;
+  // cin >> tests;
+  while(tests--) {
     cin >> n >> t;
     a.resize(n);
   
@@ -314,9 +314,9 @@ int main() {
 ```
 
 ## Implementações do C++
-O C++ possui algumas implementações de busca binária que são uteis em muitos problemas: 
+O C++ possui algumas implementações de busca binária que são úteis em muitos problemas: 
 #### lower_bound
-Dado um vetor ordenado, retorna um ponteiro para primeira posição maior ou igual a um valor \(X \) procurado.
+Dado um vetor ordenado, retorna um ponteiro para a primeira posição maior ou igual a um valor \(X \) procurado.
 
 Complexidade: \( \mathcal{O}(\log_2(N))\)
 
@@ -324,7 +324,7 @@ Sintaxe:
 ```
 lower_bound(first, last, val)
 ```
-Parametros:
+Parâmetros:
 
   - first: Ponteiro pro primeiro elemento do range
   - last: Ponteiro pro último elemento do range
@@ -343,12 +343,12 @@ int main() {
   // também conseguimos guardar a posição 
   // do lower_bound da seguinte forma
   int p = lower_bound(a.begin(), a.end(), 35) - a.begin();
-  cout << p << '\n\';
+  cout << p << '\n';
 }
 ```
 
 #### upper_bound
-Dado um vetor ordenado, retorna um ponteiro para primeira posição **estritamente** maior a um valor \(X \) procurado.
+Dado um vetor ordenado, retorna um ponteiro para a primeira posição **estritamente** maior que um valor \(X \) procurado.
 
 Complexidade: \( \mathcal{O}(\log_2(N))\)
 
@@ -358,7 +358,7 @@ Sintaxe:
 lower_bound(first, last, val)
 ```
 
-Parametros:
+Parâmetros:
   
   - first: Ponteiro pro primeiro elemento do range
   - last: Ponteiro pro último elemento do range
@@ -377,7 +377,7 @@ int main() {
   // também conseguimos guardar a posição 
   // do upper_bound da seguinte forma
   int p = upper_bound(a.begin(), a.end(), 35) - a.begin();
-  cout << p << '\n\';
+  cout << p << '\n';
 }
 ```
 

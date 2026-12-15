@@ -11,7 +11,7 @@
 
 Recursão é definir algo em termos de si próprio. Um dos exemplos mais clássicos para ilustrar esse conceito é a sequência de Fibonacci. Ela é uma sequência de números inteiros de tal forma que os primeiros elementos são \(0\) e \(1\) e os próximos elementos são definidos como a soma dos dois anteriores.
 
-Em linguagem matématica, definimos o \(n\)-ésimo termo de Fibonacci como:
+Em linguagem matemática, definimos o \(n\)-ésimo termo de Fibonacci como:
 
 $$
 F(n) = 
@@ -31,9 +31,9 @@ int fib(int n) {
 }
 ```
 !!! note "Observação"
-    Cada chamada recursiva vai criar um novo "ambiente", as variáveis e argumentos são diferentes para cada chamada da função recursiva. Assim quando uma função recursiva se chama, apesar dos nomes das variáveis serem os mesmos, os valores em cada váriavel são independentes entre si. Como se fossem várias caixas com o mesmo nome, mas com conteúdos distintos.
+    Cada chamada recursiva vai criar um novo "ambiente", as variáveis e argumentos são diferentes para cada chamada da função recursiva. Assim quando uma função recursiva se chama, apesar dos nomes das variáveis serem os mesmos, os valores em cada variável são independentes entre si. Como se fossem várias caixas com o mesmo nome, mas com conteúdos distintos.
 
-Podemos perceber que a definição matemática do termo de Fibonacci e a função que fizemos são muito similares. Primeiramente, definimos o que chamamos de **casos bases**, que são situações em que não definimos a função em termos de si mesma, na sequência de Fibonacci, os casos bases seriam quando \(n\) é igual a \(0\) ou \(1\). Depois, definimos as **relações de recorrência**, quando não estamos tratando os casos básicos. Nelas, a função recursiva é definida em termo dela mesma, e como ela se relaciona consigo mesma é o que chamaremos de relação de recorrência. Uma função pode ter mais de uma relação de recorrência. 
+Podemos perceber que a definição matemática do termo de Fibonacci e a função que fizemos são muito similares. Primeiramente, definimos o que chamamos de **casos base**, que são situações em que não definimos a função em termos de si mesma, na sequência de Fibonacci, os casos base seriam quando \(n\) é igual a \(0\) ou \(1\). Depois, definimos as **relações de recorrência**, quando não estamos tratando os casos básicos. Nelas, a função recursiva é definida em termos de si mesma, e como ela se relaciona consigo mesma é o que chamaremos de relação de recorrência. Uma função pode ter mais de uma relação de recorrência. 
 
 Usando a recursão, podemos resolver muitos problemas com bastante facilidade. A seguir, veremos exemplos de como utilizar a recursividade.
 
@@ -43,7 +43,7 @@ Usando a recursão, podemos resolver muitos problemas com bastante facilidade. A
 ## Exemplos:
 
 ### Contagem regressiva
-Vamos definir uma função que imprime os números de \(N\) até \(1\) de maneira decrescente (uma contagem regressiva) usando a recursividade. Primeiro analisamos os possiveis casos base. Neste exemplo, temos um caso base, quando \(n = 1\). Quando \(n = 1\), vamos imprimir o número \(1\) e encerrar a contagem. Agora definimos as relações de recorrência, se \(n > 1\), então imprimimos o número \(n\) na tela e continuamos a contagem a partir do número \(n-1\). Ou seja:
+Vamos definir uma função que imprime os números de \(N\) até \(1\) de maneira decrescente (uma contagem regressiva) usando a recursividade. Primeiro analisamos os possíveis casos base. Neste exemplo, temos um caso base, quando \(n = 1\). Quando \(n = 1\), vamos imprimir o número \(1\) e encerrar a contagem. Agora definimos as relações de recorrência, se \(n > 1\), então imprimimos o número \(n\) na tela e continuamos a contagem a partir do número \(n-1\). Ou seja:
 
 $$
 ContagemRegressiva(n) = 
@@ -70,7 +70,7 @@ Agora basta chamar a função `ContagemRegressiva(N)` que ela irá realizar a co
       Sempre tente escrever a função recursiva no papel, você não precisa definir ela de maneira completamente matemática, mas escrever no papel como a função recursiva funciona vai te ajudar a implementá-la.
 
 ### Contagem progressiva
-Agora vamos definir uma função que imprime os números de \(1\) até \(N\) de maneira crescente (uma contagem progressiva). Pensando no exemplo anterior, poderíamos considerar o caso base \(n = N\) em que imprimos \(n\) e encerramos a contagem. A relação de recorrência seria quando \(n < N\), nesse caso imprimimos \(n\) e continuamos a contagem a partir do número \(n+1\). Ou seja:
+Agora vamos definir uma função que imprime os números de \(1\) até \(N\) de maneira crescente (uma contagem progressiva). Pensando no exemplo anterior, poderíamos considerar o caso base \(n = N\) em que imprimimos \(n\) e encerramos a contagem. A relação de recorrência seria quando \(n < N\), nesse caso imprimimos \(n\) e continuamos a contagem a partir do número \(n+1\). Ou seja:
 
 $$
 ContagemProgressiva(n,N) = 
@@ -101,7 +101,7 @@ void ContagemProgressiva(int n){
   cout << n << '\n';
 }
 ```
-Usando esse código, conseguimos fazer uma contagem progressiva de \(1\) até \(N\) chamando `ContagemProgressiva(N)` sem precisar usar dois parâmetros. Essa implementação parece muito similar a da `ContagemRegressiva(n)`, com exceção de que a impressão agora é feita depois da chamada recursiva, esse detalhe que faz a diferença. Quando chamamos a função recursiva primeiro, vamos chamar a função recursivamente até alcançarmos o caso base \(n = 1\). Somento quando \(n = 1\), vamos imprimir o número \(1\) e retornar das funções mais internas e imprimir os próximos números em ordem crescente.
+Usando esse código, conseguimos fazer uma contagem progressiva de \(1\) até \(N\) chamando `ContagemProgressiva(N)` sem precisar usar dois parâmetros. Essa implementação parece muito similar à da `ContagemRegressiva(n)`, com exceção de que a impressão agora é feita depois da chamada recursiva, esse detalhe que faz a diferença. Quando chamamos a função recursiva primeiro, vamos chamar a função recursivamente até alcançarmos o caso base \(n = 1\). Somente quando \(n = 1\), vamos imprimir o número \(1\) e retornar das funções mais internas e imprimir os próximos números em ordem crescente.
 
 ### Subconjuntos
 Dado um conjunto \(S\) de números naturais, vamos criar um programa que imprime todos os subconjuntos de \(S\). Para fazer isso, inicialmente, vamos ter um conjunto \(T\) vazio que usaremos para construir todos os subconjuntos possíveis. Considere que $S$ tem $N$ elementos. Para cada elemento, podemos escolher incluí-lo em \(T\) ou não. Cada escolha gera um novo subconjunto. Vamos pensar em uma definição recursiva com essa ideia em mente, para cada elemento \(x\) em \(S\), temos duas opções: 
@@ -138,7 +138,7 @@ void Subconjuntos(vector<int> S, vector<int> T){
   Subconjuntos(S,T); // Subconjuntos(S-x,T)
 }
 ```
-Mas existe um problema nessa implementação que vamos evitar. Toda vez que chamamos a função recursivamente, passamos o `vector` como argumento, isso vai alocar espaço na memória a cada chamada e atrasar o nosso programa. Para evitar isso vamos considerar \(S\) e \(T\) `vector`'s globais e vamos utilizar índices para considerar os elementos de S e também o caso base.
+Mas existe um problema nessa implementação que vamos evitar. Toda vez que chamamos a função recursivamente, passamos o `vector` como argumento, isso vai alocar espaço na memória a cada chamada e atrasar o nosso programa. Para evitar isso vamos considerar \(S\) e \(T\) `vector`s globais e vamos utilizar índices para considerar os elementos de S e também o caso base.
 ```cpp linenums="1"
 vector<int> S,T;
 void Subconjuntos(int pos){
@@ -147,7 +147,7 @@ void Subconjuntos(int pos){
     Imprimir(T); // Função que imprime o subconjunto
     return;
   }
-  int x = S[pos]; // estamos considerando o elemento na posiçao "pos"
+  int x = S[pos]; // estamos considerando o elemento na posição "pos"
 
   // Opção de incluir x em T
   T.push_back(x);
@@ -163,7 +163,7 @@ Agora para imprimir os subconjuntos, basta chamar `Subconjuntos(0)`.
 !!! Tip "Recomendação"
     Se você tem que alterar uma estrutura mais complicada em uma função `vector`, `set` ou `map` por exemplo. Tente colocar essas estruturas globalmente, assim você tem menos chance de sem querer passar essas estruturas como argumento e alocar memória desnecessariamente.
 
-## Lista de exercícios
+## Problemas recomendados
 - <a href = "https://cses.fi/problemset/task/1622" target = "_blank">CSES - Creating Strings</a>
 - <a href = "https://atcoder.jp/contests/abc367/tasks/abc367_c" target = "_blank">Atcoder - Enumerate Sequences</a>
 - <a href = "https://neps.academy/br/exercise/11" target = "_blank">OBI - Falta uma</a>

@@ -3,7 +3,7 @@ site_url: https://monkeys-ufg.github.io/website/
 
 
 nav:
-  - Bem vindo: 'index.md'
+  - Bem-vindo: 'index.md'
   - Blog:
       - 'blog/index.md'
   - Iniciando na OBI/Maratona:

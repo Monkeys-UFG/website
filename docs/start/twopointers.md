@@ -7,7 +7,7 @@
 > <a href="https://cses.fi/problemset/task/1660" target="_blank">CSES - Subarray Sums I</a>
 
 !!! note
-    Um subarray (ou subvetor) é uma subsequência contígua de elementos de um vetor. Ou seja, é um trecho obtido apenas removendo elementos do início, do fim, ou de ambos lados do vetor original. Por exemplo, seja $A = [3, 5, 4, 1, 9, 7]$. Os vetores $[5, 4, 1], [9, 7], [4, 1, 9, 7]$ são subarrays válidos do vetor $A$. Porém, o vetor $[3, 4, 1, 9]$ não é um subarray válido do vetor $A$ (o número 5 estava no meio do vetor e foi omitido).
+    Um subarray (ou subvetor) é uma subsequência contígua de elementos de um vetor. Ou seja, é um trecho obtido apenas removendo elementos do início, do fim, ou de ambos os lados do vetor original. Por exemplo, seja $A = [3, 5, 4, 1, 9, 7]$. Os vetores $[5, 4, 1], [9, 7], [4, 1, 9, 7]$ são subarrays válidos do vetor $A$. Porém, o vetor $[3, 4, 1, 9]$ não é um subarray válido do vetor $A$ (o número 5 estava no meio do vetor e foi omitido).
 
 
 !!! note
@@ -61,16 +61,16 @@ Pensando no pior caso, temos $2 \cdot 10^5$ elementos em um vetor, com $x=10^9$ 
 
 ## Introdução
 
-O método de Two Pointers consiste em usarmos dois índices, que chamamos de ponteiros, para andar sobre um vetor, satisfazendo certas propriedades. Podemos querer que esses dois ponteiros movam na mesma direção, um andando mais lento do que o outro, e podemos querer também que ambos ponteiros andem em direções opostas, terminando o algoritmo quando eles se encontram/cruzam. Para problemas como o acima, reduziremos a complexidade de $\mathcal{O}(n^2)$ para $\mathcal{O}(n)$ com essa técnica.
+O método de Two Pointers consiste em usarmos dois índices, que chamamos de ponteiros, para andar sobre um vetor, satisfazendo certas propriedades. Podemos querer que esses dois ponteiros se movam na mesma direção, um andando mais lento do que o outro, e podemos querer também que ambos os ponteiros andem em direções opostas, terminando o algoritmo quando eles se encontram/cruzam. Para problemas como o acima, reduziremos a complexidade de $\mathcal{O}(n^2)$ para $\mathcal{O}(n)$ com essa técnica.
 
-No problema apresentado, na solução força bruta fornecida, toda vez que passamos do índice $l$ para o $l+1$, descartávamos todo o trabalho feito até o momento, incrementando o $l$ e reiniciamos $r$ para ser o novo $l$, zerando a variável $sum$. Isso é bastante ineficiente. Quando já calculamos o intervalo $[l,r]$, para ir pro intervalo $[l+1,r]$, basta decrementar o valor de $a_l$ da nossa soma atual.
+No problema apresentado, na solução força bruta fornecida, toda vez que passamos do índice $l$ para o $l+1$, descartamos todo o trabalho feito até o momento: incrementamos o $l$, reiniciamos $r$ para ser o novo $l$ e zeramos a variável $sum$. Isso é bastante ineficiente. Quando já calculamos o intervalo $[l,r]$, para ir pro intervalo $[l+1,r]$, basta decrementar o valor de $a_l$ da nossa soma atual.
 
 Essa é a técnica de Two Pointers. Podemos garantir duas propriedades importantes quando estamos fazendo essas operações:
 
 1. Quando avançamos o ponteiro $r$, temos que a nossa soma atual **aumenta**.
 2. Quando avançamos o ponteiro $l$, a nossa soma atual **diminui**.
 
-Com isso, em vez de resetar o ponteiro $r$ toda vez que $l$ muda, avançamos ambos ponteiros pra frente apenas.
+Com isso, em vez de resetar o ponteiro $r$ toda vez que $l$ muda, avançamos ambos os ponteiros pra frente apenas.
 
 Assim, o nosso novo algoritmo fica:
 
@@ -136,14 +136,14 @@ Podemos fazer uma solução parecida com a solução feita no problema motivador
 2. Se a frequência de $a[r]$ se tornar maior do que $1$, significa que encontramos uma duplicata. Avançamos o ponteiro $l$ e removemos $a[l]$ do mapa até que a duplicata seja removida.
 3. Quando a janela $[l,r]$ estiver válida (ou seja, sem elementos repetidos), isso significa que todos os subarrays que terminam em $r$ e começam entre $l$ e $r$ são válidos.
 
-Portanto, a cada passo do ponteiro $r$, somamos $r-l+1$ a nossa resposta.
+Portanto, a cada passo do ponteiro $r$, somamos $r-l+1$ à nossa resposta.
 
 Vamos olhar para um exemplo prático. Seja $a = [1,2,1,3]$.
 
-+ $r=0, l=0 \rightarrow [1]$ é válido. Adicionamos $0-0+1=1$ a nossa resposta. (subarrays válidos: $[1]$).
-+ $r=1,l=0 \rightarrow [1,2]$ é válido. Adicionamos $1-0+1=2$ a resposta. (subarrays válidos: $[2], [1,2]$).
-+ $r=2,l=0 \rightarrow [1,2,1]$ não é válido. Avançamos $l$ para $1$. Nova janela fica $[2,1]$, que é válido. Adicionamos $2-1+1=2$ a resposta. (subarrays válidos: $[1],[2,1]$).
-+ $r=3,l=1 \rightarrow [2,1,3]$ é válido. Adicionamos $3-1+1=3$ a resposta. (subarrays válidos: $[3],[1,3],[2,1,3]$).
++ $r=0, l=0 \rightarrow [1]$ é válido. Adicionamos $0-0+1=1$ à nossa resposta. (subarrays válidos: $[1]$).
++ $r=1,l=0 \rightarrow [1,2]$ é válido. Adicionamos $1-0+1=2$ à resposta. (subarrays válidos: $[2], [1,2]$).
++ $r=2,l=0 \rightarrow [1,2,1]$ não é válido. Avançamos $l$ para $1$. A nova janela fica $[2,1]$, que é válida. Adicionamos $2-1+1=2$ à resposta. (subarrays válidos: $[1],[2,1]$).
++ $r=3,l=1 \rightarrow [2,1,3]$ é válido. Adicionamos $3-1+1=3$ à resposta. (subarrays válidos: $[3],[1,3],[2,1,3]$).
 
 $R = 1+2+2+3 = 8$ subarrays válidos.
 
@@ -166,11 +166,11 @@ Isso funciona pois, a cada iteração, eliminamos com certeza um elemento do vet
 Podemos nos perguntar algumas coisas quando estamos tentando identificar se um problema pode ser resolvido usando a técnica de Two Pointers:
 
 1. É **monótono**? Ou seja, expandir para a direita faz com que algo em uma variável apenas aumente? Expandir pra esquerda faz com que essa mesma variável apenas diminua?
-2. O problema em questão envolve **coisas contínuas**? Como por exemplo, subarrays, substrings, achar pares em vetores ordenados.
+2. O problema em questão envolve **coisas contíguas**? Como por exemplo, subarrays, substrings, achar pares em vetores ordenados.
 
-Se a resposta for sim para ambas perguntas, quase certamente você pode usar Two Pointers para resolver esse problema.
+Se a resposta for sim para ambas as perguntas, quase certamente você pode usar Two Pointers para resolver esse problema.
 
-## Lista de Exercícios
+## Problemas recomendados
 
 !!! tip "Dica"
     Problemas que envolvem Two Pointers podem precisar de outras técnicas, como Busca Binária ou Soma de Prefixo. Considere isso quando estiver resolvendo os problemas abaixo.

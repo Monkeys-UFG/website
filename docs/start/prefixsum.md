@@ -8,7 +8,7 @@
 </figure>
 
 ## Motivação
-Pense no seguinte problema
+Pense no seguinte problema:
 
 > Dado um array de inteiros com \( n \) elementos, e \( q \) consultas do tipo \( [i, j] \), retorne a soma dos elementos do intervalo \( [i, j] \) do array.
 
@@ -78,7 +78,7 @@ int main() {
     cin >> n >> q;
     vector<int> prefix(n + 1);
 
-    // Para evitar o caso de indíce negativo em
+    // Para evitar o caso de índice negativo em
     // prefix[i-1], indexaremos o array a partir de 1
     prefix[0] = 0;
 
@@ -99,7 +99,7 @@ int main() {
 ```
 
 ## Outras estruturas algébricas
-Imagine que para resolver certo problema, você precise realizar os cálculo de um range de um array utilizando uma operação que não seja a de soma, como o produto ou bitwise XOR. Nessa seção, vamos ver como podemos generalizar o conceito de soma de prefixo para outras operações e verificar se podemos ou não utilizar a técnica.
+Imagine que para resolver certo problema, você precise realizar o cálculo de um range de um array utilizando uma operação que não seja a de soma, como o produto ou bitwise XOR. Nessa seção, vamos ver como podemos generalizar o conceito de soma de prefixo para outras operações e verificar se podemos ou não utilizar a técnica.
 
 Para isso, a rigor matemático, é necessário que dado um conjunto \( G \) e uma operação \( \star \), \( (G, \star) \) seja um grupo.
 
@@ -178,7 +178,7 @@ $$
 $$
 
 !!! note
-    - **Linha 2 e 3**: Associatividade
+    - **Linhas 2 e 3**: Associatividade
     - **Linha 4**: Inverso
     - **Linha 5**: Elemento neutro
 
@@ -209,7 +209,7 @@ $$
 = a_3 \star a_4 \star a_5
 $$
 
-### Exemplo de grupos
+### Exemplos de grupos
 
 ##### Soma nos reais
 
@@ -283,7 +283,7 @@ int main() {
 }
 ```
 
-## Lista de exercícios
+## Problemas recomendados
 - <a href="https://cses.fi/problemset/task/1646" target="_blank">CSES - Static Range Sum Queries</a>
 - <a href="https://cses.fi/problemset/task/1650" target="_blank">CSES - Range Xor Queries</a>
 - <a href="https://codeforces.com/contest/1807/problem/D" target="_blank">Codeforces - Odd Queries</a>

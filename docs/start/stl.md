@@ -4,7 +4,7 @@
 
 <figure markdown="span" class="left-caption">
   <iframe width="560" height="315" src="https://www.youtube.com/embed/beHruxE8D0M?si=gQICcS7_hceNuraj" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-  <figcaption>Cŕeditos: Canal Maratona UFMG.</figcaption>
+  <figcaption>Créditos: Canal Maratona UFMG.</figcaption>
 </figure>
 
 ## Conhecendo a STL
@@ -22,7 +22,7 @@ As estruturas de dados mais comuns são:
 | `pair`     |      Armazena dois valores como um único elemento, onde cada valor pode ter um tipo diferente. O acesso aos valores é feito por meio de `first` e `second`. |
 | `stack`     |      Armazena elementos em uma ordem específica, chamada LIFO (Last In, First Out), onde os elementos podem ser adicionados e removidos apenas do topo (como uma pilha). Não é acessível por índice. |
 | `queue`     |      Armazena elementos em uma ordem específica, chamada FIFO (First In, First Out), onde os elementos são adicionados no final e removidos da frente (como uma fila). Não é acessível por índice. |
-| `priority_queue`      |    Armazena elementos em uma ordem específica, os elementos de maior prioridade aparecem primeiro (por padrão, os elementos de maior valor), é parecido com a queue, pois você só pode acessar os elementos da frente, mas aqui a ordem é determinada não pela ordem de inserção. Não é acessível por índice. |
+| `priority_queue`      |    Armazena elementos em uma ordem específica, em que os elementos de maior prioridade aparecem primeiro (por padrão, os elementos de maior valor). É parecida com a queue, pois você só pode acessar o elemento da frente, mas aqui a ordem é determinada pela prioridade, e não pela ordem de inserção. Não é acessível por índice. |
 | `deque`     |      Armazena elementos em uma fila de duas extremidades (deque), onde os elementos podem ser adicionados e removidos de ambos os lados. Os elementos podem ser acessados por índice. |
 
 
@@ -79,9 +79,9 @@ Em cada um dos links abaixo, você encontra referências que ensinam a utilizar 
 - ``swap``: <a href="https://www.geeksforgeeks.org/swap-in-cpp/" target="_blank">https://www.geeksforgeeks.org/swap-in-cpp/</a>
 
 !!! Tip "Pro Tip"
-    Conhecer as estruturas e algoritmos básicos da STL vão te ajudar bastante na sua jornada em programação competitiva.
+    Conhecer as estruturas e algoritmos básicos da STL vai te ajudar bastante na sua jornada em programação competitiva.
 
-## Lista de exercícios
+## Problemas recomendados
 
 - <a href="https://cses.fi/problemset/task/1621" target="_blank">CSES - Distinct Numbers</a>
 - <a href="https://neps.academy/br/exercise/276" target="_blank">OBI - Copa do Mundo</a>
