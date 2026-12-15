@@ -4,12 +4,12 @@
 
 <figure markdown="span" class="left-caption">
   <iframe width="560" height="315" src="https://www.youtube.com/embed/cu3kKbkEZSw?si=Y2Nol4FFzANIDpyo&amp;start=877" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-  <figcaption>Cŕeditos: Canal Maratona UFMG.</figcaption>
+  <figcaption>Créditos: Canal Maratona UFMG.</figcaption>
 </figure>
 
 
 ## Motivação {#motivacao}
-Pense no seguinte problema
+Pense no seguinte problema:
 
 
 > Dado um array de \(n\) inteiros, sua tarefa é encontrar a soma máxima dos valores em um subarray contíguo e não vazio.
@@ -19,10 +19,10 @@ Pense no seguinte problema
 !!! note "Nota"
     Tente resolver o problema antes de continuar a leitura.
 
-Em competições de programação, a eficiência dos algoritmos é crucial, uma vez que os programas tem que ser executados em um tempo limite. Embora seja geralmente mais simples conceber uma solução que resolva o problema, o verdadeiro desafio reside em otimizá-la. Uma solução lenta resultará em pouca ou nenhuma pontuação.
+Em competições de programação, a eficiência dos algoritmos é crucial, uma vez que os programas têm que ser executados em um tempo limite. Embora seja geralmente mais simples conceber uma solução que resolva o problema, o verdadeiro desafio reside em otimizá-la. Uma solução lenta resultará em pouca ou nenhuma pontuação.
 
 ## Análise de Complexidade
-Para analisar o tempo que um programa demora para executar, vamos determinar o número de operações que um algoritmo executa em relação ao tamanho da entrada, \(n\). Para isso, utilizamos a <a href = "https://en.wikipedia.org/wiki/Big_O_notation" target = "_blank"> Notação Big O</a>, que descreve o pior caso da complexidade de tempo. O que fazemos é estabeler um limite superior, um máximo, para o número de operações que um programa executa.
+Para analisar o tempo que um programa demora para executar, vamos determinar o número de operações que um algoritmo executa em relação ao tamanho da entrada, \(n\). Para isso, utilizamos a <a href = "https://en.wikipedia.org/wiki/Big_O_notation" target = "_blank"> Notação Big O</a>, que descreve o pior caso da complexidade de tempo. O que fazemos é estabelecer um limite superior, um máximo, para o número de operações que um programa executa.
 
 Quando expressamos a complexidade de uma função como \(\mathcal{O}(f(n))\), geralmente omitimos fatores constantes e termos de ordem inferior de \(f(n)\). Veremos alguns exemplos práticos de como isso funciona a seguir. Explicaremos o que queremos dizer com constantes e termos de ordem inferior com mais detalhes depois.
 
@@ -172,7 +172,7 @@ Nesse caso, cada chamada da função ``fib(n)`` gera duas novas chamadas recursi
 A árvore abaixo representa visualmente essa estrutura de chamadas para ``fib(5)``
 
 <figure markdown="span" class="graphs"> 
-    ![Exemplo de Fibonnaci](../assets/graphs/fibonacci.png)
+    ![Exemplo de Fibonacci](../assets/graphs/fibonacci.png)
 </figure>
 
 Observe que:
@@ -195,15 +195,15 @@ Ou seja, a complexidade de tempo da versão recursiva de Fibonacci é exponencia
 - Fórmulas matemáticas que apenas calculam uma resposta:   \(\mathcal{O}(1)\)
 - Busca binária: \(\mathcal{O}(\log_2 (n))\)
 - Operações em ``Set``/``Map`` ou ``Priority Queue``: \(\mathcal{O}(\log_2 (n))\) por operação
-- Ordenação (Sorting): Geralmente implementado em \(\mathcal{O}(n \log_2 (n))\) nas funções de ordenação padrão das linguagens. Em C++, a complexidade é essa.
+- Ordenação (Sorting): Geralmente implementada em \(\mathcal{O}(n \log_2 (n))\) nas funções de ordenação padrão das linguagens. Em C++, a complexidade é essa.
 - Iterar por todos os subconjuntos de um conjunto de tamanho \(n\): \(\mathcal{O}(2^n)\)
 - Iterar por todas as permutações de tamanho \(n\): \(\mathcal{O}(n!)\)
 
 ## Fator constante
 
-Fator constante vai se referir a ideia de que diferentes códigos com uma mesma complexidade Big O podem ter tempos de execução distintos entre si. Um exemplo é um código que tem um loop e dentro do loop temos 10 `if`'s e outro código com o mesmo loop, mas com um só `if`. Os dois códigos tem mesma complexidade, porém o primeiro código vai ser mais lento (a diferença não vai ser grande, mas ela vai existir).
+Fator constante vai se referir à ideia de que diferentes códigos com uma mesma complexidade Big O podem ter tempos de execução distintos entre si. Um exemplo é um código que tem um loop e dentro do loop temos 10 `if`s e outro código com o mesmo loop, mas com um só `if`. Os dois códigos têm a mesma complexidade, porém o primeiro código vai ser mais lento (a diferença não vai ser grande, mas ela vai existir).
 
-Esse fator constante pode muitas vezes ser ignorado, pois ele não costuma ser relevante e ignorá-los nos ajudam a calcular a complexidade de um código. Mas é bom ter em mente que as constantes pode tornar o seu código mais lento e que as vezes é necessário otimizar o seu código a fim de diminuir esses fatores constantes. Um exemplo é tentar diminuir o número de operações que você faz, ou fazer operações mais rápidas (a operação de multiplicação é mais custosa para a CPU que a soma por exemplo).
+Esse fator constante pode muitas vezes ser ignorado, pois ele não costuma ser relevante e ignorá-lo nos ajuda a calcular a complexidade de um código. Mas é bom ter em mente que as constantes podem tornar o seu código mais lento e que às vezes é necessário otimizar o seu código a fim de diminuir esses fatores constantes. Um exemplo é tentar diminuir o número de operações que você faz, ou fazer operações mais rápidas (a operação de multiplicação é mais custosa para a CPU que a soma por exemplo).
 
 ## Complexidade e tempo de execução
 
@@ -239,9 +239,9 @@ int main() {
   for (int i = 0; i < n; i++) {
     cin >> a[i];
   }
-  long long ans = 0;
+  long long ans = LLONG_MIN;
   for (int l = 0; l < n; l++) {
-    for (int r = 0; r < n; r++) {
+    for (int r = l; r < n; r++) {
       long long sum = 0;
       for (int k = l; k <= r; k++) {
         sum += a[k];
@@ -278,9 +278,9 @@ int main() {
   for (int i = 0; i < n; i++) {
     cin >> a[i];
   }
-  long long ans = 0, sum = 0;
+  long long ans = LLONG_MIN, sum = 0;
   for (int k = 0; k < n; k++) {
-    sum = max(a[k], sum + a[k]);
+    sum = max((long long)a[k], sum + a[k]);
     ans = max(ans, sum);
   }
   cout << ans << '\n';

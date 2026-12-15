@@ -31,9 +31,9 @@ int F(int n) {
 
 ## Complexidade da Solução
 
-Podemos ver que essa função é a interpretação do problema feita em código. Agora, vamos fazer algo que não foi feito naquela sessão, mas foi feito na sessão de [complexidade de algoritmos](../complexity.md), que é analisar a complexidade desse algoritmo, visto que será importante para sabermos até onde essa solução para o problema é viável. Em essência, o que estamos fazendo é dividindo esse problema em subproblemas menores até chegarmos em um caso que sabemos qual a resposta (o caso com $n=1$ e $n=0$). Assim, quando temos essa resposta, retornamos ela e combinamos com as respostas achadas em outros ramos da nossa recursão.
+Podemos ver que essa função é a interpretação do problema feita em código. Agora, vamos fazer algo que não foi feito naquela seção, mas foi feito na seção de [complexidade de algoritmos](../complexity.md), que é analisar a complexidade desse algoritmo, visto que será importante para sabermos até onde essa solução para o problema é viável. Em essência, o que estamos fazendo é dividindo esse problema em subproblemas menores até chegarmos em um caso que sabemos qual a resposta (o caso com $n=1$ e $n=0$). Assim, quando temos essa resposta, retornamos ela e combinamos com as respostas achadas em outros ramos da nossa recursão.
 
-Interpretar chamadas recursivas pode ser difícil a primeira vista, mas é possível. Para o problema de Fibonacci, temos que o código solução tem duas chamadas recursivas, uma para $F(n-1)$ e outra para $F(n-2)$, significando que precisamos resolver o problema de Fibonacci para $n-1$ e para $n-2$. Vamos olhar para o que acontece quando chamamos a função para o $n = 5$:
+Interpretar chamadas recursivas pode ser difícil à primeira vista, mas é possível. Para o problema de Fibonacci, temos que o código solução tem duas chamadas recursivas, uma para $F(n-1)$ e outra para $F(n-2)$, significando que precisamos resolver o problema de Fibonacci para $n-1$ e para $n-2$. Vamos olhar para o que acontece quando chamamos a função para o $n = 5$:
 
 <figure markdown="span" class="graphs"> 
     ![Exemplo de Fibonacci](../../assets/graphs/fibonacci.png)
@@ -41,7 +41,7 @@ Interpretar chamadas recursivas pode ser difícil a primeira vista, mas é poss�
 
 Quando chamamos a função para $n=5$, observem que a função de Fibonacci para $n=3$ é chamada duas vezes durante a recursão, e para $n=2$, a função aparece $3$ vezes. Isso implica que, várias vezes, a função para alguns valores acaba sendo chamada mais do que uma vez, e recalcula a solução para aqueles valores mesmo eles tendo sido calculados anteriormente.
 
-Como cada chamada da função gera dois novos ramos na árvore de tamanho similar ao ramo anterior, temos que cada um dos ramos terá $\mathcal{O}(n)$ elementos. Com isso, podemos chegar na conclusão que a complexidade de calcular o $n$-ésimo número de Fibonacci é $\mathcal{O}(2^n)$. Se calcularmos o valor de $2^n$ para $n = 20$, chegaremos em um valor aproximado de $10^6$, o que já é bem grande. Se usarmos $n = 30$, chegaríamos a $10^9$, o que já seria inviável para resolver a questão. Então, o nosso objetivo é tentar cortar o máximo de ramos possíveis na árvore, já que muitos deles são repetidos.
+Como cada chamada da função gera dois novos ramos na árvore de tamanho similar ao ramo anterior, temos que cada um dos ramos terá $\mathcal{O}(n)$ elementos. Com isso, podemos chegar à conclusão de que a complexidade de calcular o $n$-ésimo número de Fibonacci é $\mathcal{O}(2^n)$. Se calcularmos o valor de $2^n$ para $n = 20$, chegaremos em um valor aproximado de $10^6$, o que já é bem grande. Se usarmos $n = 30$, chegaríamos a $10^9$, o que já seria inviável para resolver a questão. Então, o nosso objetivo é tentar cortar o máximo de ramos possíveis na árvore, já que muitos deles são repetidos.
 
 ## Técnica de Memoização
 
@@ -63,6 +63,13 @@ int F(int n) {
 
     // calculamos o novo valor e salvamos na tabela
     return tab[n] = F(n-1) + F(n-2);
+}
+
+int main() {
+    memset(tab, -1, sizeof(tab)); // marca todos os valores como ainda não calculados
+    int n;
+    cin >> n;
+    cout << F(n) << '\n';
 }
 ```
 
@@ -90,6 +97,6 @@ void F(int n) {
 
 Podemos observar que essa função representa o cálculo do $n$-ésimo número de Fibonacci. Para recuperar algum dos valores, só precisamos acessar a $dp$ na posição desejada.
 
-No geral, o estilo Top Down é chamado de _DP Recursiva_ e o estilo Bottom Up é chamado de _DP Iterativa_. Ambas tem suas vantagens e desvantagens.
+No geral, o estilo Top Down é chamado de _DP Recursiva_ e o estilo Bottom Up é chamado de _DP Iterativa_. Ambas têm suas vantagens e desvantagens.
 
-Uma delas é que a DP recursiva é mais fácil de ser implementada e pensada, visto que ela deriva da solução recursiva. Esse estilo sofre de desempenho, visto que algoritmos recursivos no geral sofrem da própria recursão, mas essa perca de velocidade não impacta na solução da grande maioria dos problemas. Ainda assim, é importante saber ambas formas de se resolver problemas de Programação Dinâmica, visto que há problemas que só podem ser resolvidos usando a DP recursiva e outros que só podem ser resolvidos usando a DP iterativa.
+Uma delas é que a DP recursiva é mais fácil de ser implementada e pensada, visto que ela deriva da solução recursiva. Esse estilo sofre de desempenho, visto que algoritmos recursivos no geral sofrem da própria recursão, mas essa perda de velocidade não impacta na solução da grande maioria dos problemas. Ainda assim, é importante saber ambas as formas de se resolver problemas de Programação Dinâmica, visto que há problemas que só podem ser resolvidos usando a DP recursiva e outros que só podem ser resolvidos usando a DP iterativa.

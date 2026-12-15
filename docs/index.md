@@ -2,7 +2,7 @@
 hide:
   - navigation
 ---
-# Bem vindo
+# Bem-vindo
 
 <figure markdown="span">
   ![Image title](assets/monkeys.png){ width="1000" }

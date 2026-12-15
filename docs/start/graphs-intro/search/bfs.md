@@ -9,7 +9,7 @@
 
 ## Introdução
 
-O BFS é um algoritmo de Busca em Largura. Podemos interpretar a busca em largura como um incêndio em uma floresta. O incêncio começa de algum foco inicial, depois, ele se espalha pelas árvores mais próximas, até se tornar algo quase incontrolável. No algoritmo de BFS, a ideia é essencialmente a mesma: começamos de um vértice inicial e andamos primeiro para todos os vizinhos próximos, depois, ele se espalha para os vizinhos dos vizinhos, e assim por diante. Uma pequena ilustração de como o algoritmo funciona está demonstrado na sequência de imagens abaixo.
+O BFS é um algoritmo de Busca em Largura. Podemos interpretar a busca em largura como um incêndio em uma floresta. O incêndio começa de algum foco inicial, depois, ele se espalha pelas árvores mais próximas, até se tornar algo quase incontrolável. No algoritmo de BFS, a ideia é essencialmente a mesma: começamos de um vértice inicial e andamos primeiro para todos os vizinhos próximos, depois, ele se espalha para os vizinhos dos vizinhos, e assim por diante. Uma pequena ilustração de como o algoritmo funciona está demonstrada na sequência de imagens abaixo.
 
 <div class="slider-wrapper">
   <!-- área de slides -->
@@ -37,7 +37,7 @@ O BFS é um algoritmo de Busca em Largura. Podemos interpretar a busca em largur
 </div>
 <br>
 
-Vamos explorar melhor nessa sessão como implementar o BFS e quais são as aplicações práticas que podemos ter com ele.
+Vamos explorar melhor nesta seção como implementar o BFS e quais são as aplicações práticas que podemos ter com ele.
 
 ## Implementação
 
@@ -46,7 +46,7 @@ Nós vamos manter uma fila, onde o topo dessa fila é o nosso vértice atual. Pe
 ```cpp title="bfs.cpp" linenums="1"
 const int N = 2e5+5;
 vector<int> graph[N]; // grafo na forma de lista de adjacência
-vector<bool> vis; // saber se um vértice foi visitado ou não.
+vector<bool> vis(N); // saber se um vértice foi visitado ou não.
 
 
 void bfs(int s) {
@@ -93,17 +93,19 @@ int components() {
 			bfs(i);
 		}
 	}
+
+	return rs;
 }
 
 ```
 
-Essencialmente, o código apresentado acima é o mesmo que o usado na sessão de DFS, mas com um BFS no lugar. Ambos algoritmos podem ser usados para resolver o problema de contar componentes conexas, e suas variadas aplicações.
+Essencialmente, o código apresentado acima é o mesmo que o usado na seção de DFS, mas com um BFS no lugar. Ambos os algoritmos podem ser usados para resolver o problema de contar componentes conexas, e suas variadas aplicações.
 
 ### Caminho mínimo
 
 Dado um grafo $G$ sem pesos nas arestas e dois vértices $s$ e $t$, achar qual o caminho mínimo de $s$ a $t$. Caso ele não exista, exiba isso.
 
-Como o caminho feito pelo algoritmo é em largura, o que acontece é que ele também calcula a distância mínima de um vértice inicial para todos os outros pertencentes a mesma componente que ele, pois a ideia é que, agora, estamos andando em níveis, e só iremos visitar um nível novo quando já tivermos visitado todo o nível atual. Com isso, podemos caminhar no grafo e garantir que o caminho encontrado de um vértice inicial a todos os outros é o menor possível.
+Como o caminho feito pelo algoritmo é em largura, o que acontece é que ele também calcula a distância mínima de um vértice inicial para todos os outros pertencentes à mesma componente que ele, pois a ideia é que, agora, estamos andando em níveis, e só iremos visitar um nível novo quando já tivermos visitado todo o nível atual. Com isso, podemos caminhar no grafo e garantir que o caminho encontrado de um vértice inicial a todos os outros é o menor possível.
 
 Para a implementação do algoritmo, vamos inicializar todos os valores de $dist[i]$ com $\infty$, sendo que $\infty$ é um número muito grande. Suponha que o nosso vértice atual seja $u$. Para todo vizinho de $u$, vamos chamá-lo de $v$, vamos verificar se devemos colocar ele na fila, vendo se a distância percorrida para chegar até ele é menor do que a distância percorrida até ele atualmente, ou seja, $dist[v] > dist[u]+1$. Se for, atualize e coloque o vértice na fila.
 

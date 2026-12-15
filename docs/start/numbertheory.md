@@ -82,7 +82,7 @@ $$
 \mu(n) = n^{\tau(n)/2},
 $$
 
-porque podemos formar $\tau(n)/2$ pares de divisores, cada um com produto igual à $n$. Por exemplo, os doze fatores de $84$ produzem seis pares:
+porque podemos formar $\tau(n)/2$ pares de divisores, cada um com produto igual a $n$. Por exemplo, os doze fatores de $84$ produzem seis pares:
 
 $$
 \begin{align}
@@ -111,7 +111,7 @@ Por exemplo $\pi(10) = 4,$ pois temos $4$ primos entre $1$ e $10:$ $2, 3, 5, 7$.
 Se um número $n$ não é primo, ele pode ser representado como um produto $a \cdot b,$ em que $a \leq \sqrt{n}$ ou $b \leq \sqrt{n}$, portanto existe um fator entre $2$ e $\lfloor\sqrt{n}\rfloor$. Assim, podemos testar se um número é primo e achar sua fatoração em $O(\sqrt{n})$.
 
 ### Identificar se um número é primo 
-A função $is \_ prime$ abaixo checa se o número $n$ é primo. Sabemos que o único número par primo é $2$, portanto podemos checar a paridade de $n$ e tentar dividir $n$ apenas pelos números impares entre $3$ e $\lfloor \sqrt{n} \rfloor$.
+A função $is \_ prime$ abaixo checa se o número $n$ é primo. Sabemos que o único número par primo é $2$, portanto podemos checar a paridade de $n$ e tentar dividir $n$ apenas pelos números ímpares entre $3$ e $\lfloor \sqrt{n} \rfloor$.
 ```cpp title="is_prime.cpp" linenums="1"
 bool is_prime(int n) {
     if (n < 2) return false;
@@ -207,7 +207,7 @@ vector<vector<int>> crivo(int N) {
 O máximo divisor comum de dois números $a$ e $b$, $\gcd(a,b)$, é o maior número que divide tanto $a$ quanto $b$. Por exemplo, $\gcd(24,36) = 12$.
 
 ### Algoritmo de Euclides
-O algoritmo de euclides é uma maneira eficiente de calcular o $\gcd$ de dois números. Ele é baseado na seguinte fórmula:
+O algoritmo de Euclides é uma maneira eficiente de calcular o $\gcd$ de dois números. Ele é baseado na seguinte fórmula:
 
 $$
 \gcd(a,b) = 
@@ -244,7 +244,7 @@ $$
 ## Função totiente de Euler
 Números $a$ e $b$ são coprimos se $\gcd(a,b) = 1$. A função totiente de Euler $\varphi(n)$ calcula a quantidade de números coprimos com $n$ entre $1$ e $n$. Por exemplo, $\varphi(12) = 4$, porque $1, 5, 7$ e $11$ são coprimos com $12$.
 
-O valor de $\varphi(n)$ pode ser calculado pela fatoração em primos de $n$ usando a formula:
+O valor de $\varphi(n)$ pode ser calculado pela fatoração em primos de $n$ usando a fórmula:
 
 $$
 \varphi(n) = \prod_{i=1}^{k} (p_i^{\alpha_i - 1} \cdot (p_i - 1))
@@ -291,11 +291,11 @@ x^n =
 \begin{cases}
 1 &,\text{se $n = 0$} \\
 x^{n/2} \cdot x^{n/2} &, \text{se $n$ for par} \\
-x^{n-1} \cdot x &, \text{se $n$ for impar} 
+x^{n-1} \cdot x &, \text{se $n$ for ímpar} 
 \end{cases}
 $$
 
-É importante que no caso de $n$ ser par, o valor de $x^{n/2}$ é calculado apenas uma vez. Isso garante a complexidade $\mathcal{O}(\log n)$, porque $n$ é sempre dividido por dois quando é par. 
+É importante que no caso de $n$ ser par, o valor de $x^{n/2}$ seja calculado apenas uma vez. Isso garante a complexidade $\mathcal{O}(\log n)$, porque $n$ é sempre dividido por dois quando é par. 
 
 ```cpp title="fastexp.cpp" linenums="1"
 int fastexp(int x, int n, int m){
@@ -364,7 +364,7 @@ Essa fórmula permite calcular inversos modulares de uma forma eficiente utiliza
 
 ```cpp title="mod_inverse.cpp" linenums="1"
 int inv(int x, int m){
-    return fexp(x, m-2, m);
+    return fastexp(x, m-2, m);
 }
 ```
 

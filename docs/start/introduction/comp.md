@@ -15,9 +15,9 @@ Após codificar sua solução, você a submete a um avaliador automático. Ele v
 ![OBILOGO](../../assets/logos/obi_logo_semfundo.png){  width=250 align=left .no-margin }
 
 <h3 class="no-top-margin"><strong>Olimpíada Brasileira de Informática (OBI)</strong></h3>
-A Olimpíada Brasileira de Informática (OBI) é uma competição individual que acontece anualmente. O objetivo da OBI é despertar interesse nos alunos de todas as idades pela ciência da computação. A organização da OBI está a cargo do instituto de computação da UNICAMP.
+A Olimpíada Brasileira de Informática (OBI) é uma competição individual que acontece anualmente. O objetivo da OBI é despertar interesse nos alunos de todas as idades pela ciência da computação. A organização da OBI está a cargo do Instituto de Computação da UNICAMP.
 
-A OBI está organizada em duas modalidades, e cada modalidade é dividida em níveis. Em todas as modalidades e níveis os alunos competem individualmente. Cada aluno poderá ser inscrito e participar em apenas um modalidade e nível.
+A OBI está organizada em duas modalidades, e cada modalidade é dividida em níveis. Em todas as modalidades e níveis os alunos competem individualmente. Cada aluno poderá ser inscrito e participar em apenas uma modalidade e nível.
 
 #### Modalidade Iniciação
 Na modalidade Iniciação, alunos que ainda não sabem programar competem resolvendo problemas de lógica e problemas de raciocínio computacional, sem uso de computador, apenas utilizando lápis e papel. 
@@ -57,18 +57,18 @@ A competição atualmente é dividida em três fases:
 
 #### Fase Zero
 A Fase Zero é uma etapa opcional e preparatória da Maratona de Programação da SBC, criada com o objetivo de introduzir novos participantes ao formato da competição.
-Ela não é classificatorória, ou seja, os resultados da Fase Zero não influenciam na seleção para as próximas etapas.
+Ela não é classificatória, ou seja, os resultados da Fase Zero não influenciam na seleção para as próximas etapas.
 
 #### Primeira Fase  
-A Primeira Fase ocorre em várias sedes espalhadas pelo país de forma simultânea, a prova inicia às 14:00 de Brasília e é disputada presencialmente. Essa fase determina os times que ocuparão as vagas da Final Brasileira, para classificar é necessário:
+A Primeira Fase ocorre em várias sedes espalhadas pelo país de forma simultânea, a prova inicia às 14:00 de Brasília e é disputada presencialmente. Essa fase determina os times que ocuparão as vagas da Final Brasileira, para se classificar é necessário:
 
-- Estar entre os primeiros 15° colocados da competição **ou**
+- Estar entre os 15 primeiros colocados da competição **ou**
 
 - Estar em uma sede e ser o melhor time da sede **ou**
 
-- Ser um time com participação feminina e estar entre os melhores colocados entre os times com participação feminina. 3 vagas para os times com 3 mulheres melhor colocados; 2 vagas para os times mais bem colocados com pelo menos 2 mulheres; 1 vaga para o time melhor colocado com participação feminina.
+- Ser um time com participação feminina e estar entre os melhores colocados entre os times com participação feminina. 3 vagas para os times mais bem colocados com 3 mulheres; 2 vagas para os times mais bem colocados com pelo menos 2 mulheres; 1 vaga para o time mais bem colocado com participação feminina.
 
-A ordem de prioridade é Top 15 \(\rightarrow\) Melhor time da sede \(\rightarrow\) Feminina. Se por exemplo, uma equipe feminina se classificar entre os 15 melhores, a vaga ocupada será do Top 15 e não uma das vagas femininas. Além disso, cada escola pode classificar, no máximo, dois times. Se por exemplo, existirem 3 times de uma mesma escola no Top 15, então apenas os dois melhores são classificados e a décima sexta melhor equipe passa a fazer parte do critério de classificação do Top 15.
+A ordem de prioridade é Top 15 \(\rightarrow\) Melhor time da sede \(\rightarrow\) Feminina. Se, por exemplo, uma equipe feminina se classificar entre os 15 melhores, a vaga ocupada será do Top 15 e não uma das vagas femininas. Além disso, cada escola pode classificar, no máximo, dois times. Se, por exemplo, existirem 3 times de uma mesma escola no Top 15, então apenas os dois melhores são classificados e a décima sexta melhor equipe passa a fazer parte do critério de classificação do Top 15.
 
 #### Final Brasileira
 A Final Brasileira é disputada em uma sede de maneira presencial com todos os classificados da Primeira Fase. Todo ano uma sede é definida para ser anfitriã da competição e os melhores times são classificados para as Finais Latino-Americanas da competição.

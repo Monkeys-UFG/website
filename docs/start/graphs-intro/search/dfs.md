@@ -48,9 +48,9 @@ A busca em profundidade (DFS) é uma técnica para percorrer grafos . Ela começ
 O algoritmo pode ser implementado utilizando uma estrutura de pilha, em que o topo da pilha representa o vértice atual. Assim, iteramos sobre a vizinhança dele e adicionamos à pilha um vértice adjacente ainda não visitado.
 
 ```cpp title="dfs_iterativo.cpp" linenums="1"
-const int N = 2e5+5; // número maximo de vertices
-vector<int>adj[N]; //lista de adjacencia
-bool vis[N]; //vetor de visitado para os vertices
+const int N = 2e5+5; // número máximo de vértices
+vector<int>adj[N]; //lista de adjacência
+bool vis[N]; //vetor de visitado para os vértices
 
 void dfs(int start){
     stack<int> p;
@@ -129,7 +129,7 @@ int dfs(int u){
 
 ### Bipartição
 
-Para descobrir se um grafo é bipartido e, caso for, achar sua bipartição, podemos rodar um DFS que carrega além do vértice atual, a cor desse vértice. Assim, para cada chamada da função nós podemos inverter a cor. Caso um vértice tenha mesma cor de um vértice adjacente, o grafo não é bipartido.
+Para descobrir se um grafo é bipartido e, caso seja, achar sua bipartição, podemos rodar um DFS que carrega além do vértice atual, a cor desse vértice. Assim, para cada chamada da função nós podemos inverter a cor. Caso um vértice tenha a mesma cor de um vértice adjacente, o grafo não é bipartido.
 
 A bipartição do grafo ficará guardada no vetor ```cor```, em que ```cor[u]``` guarda se o vértice $u$ pertence à cor ```0``` ou ```1```.
 
@@ -195,7 +195,7 @@ vector<int> find_path(int u, int v){
 
 ### Ciclos
 #### Grafos Não direcionados
-Para identificar se um grafo não direcionado possui um ciclo, algum vértice é adjacente à um vértice que já foi visitado anteriormente, que não seja o seu pai.
+Para identificar se um grafo não direcionado possui um ciclo, basta verificar se algum vértice é adjacente a um vértice que já foi visitado anteriormente e que não seja o seu pai.
 
 Para facilitar a implementação, utilizaremos o operador $or$ ```|```, para que caso alguma instância do DFS retorne ```true```, as demais também irão.
 
@@ -254,7 +254,7 @@ bool dfs(int u){
     }
  
     if(!vis[v]){
-      ok |= dfs(v, u);
+      ok |= dfs(v);
     }
   }
 
@@ -265,7 +265,7 @@ bool dfs(int u){
 ```
 
 #### Recuperando um ciclo
-Para recuperar um ciclo, basta verificar a existência de ciclos no grafo e, caso existir, armazenar dois vértices $u$ e $v$ que fazem parte de um ciclo e recuperar o caminho de $u$ até $v$. O ciclo será o mesmo caminho, porém com uma aresta adicional, voltando para $u$.
+Para recuperar um ciclo, basta verificar a existência de ciclos no grafo e, caso exista, armazenar dois vértices $u$ e $v$ que fazem parte de um ciclo e recuperar o caminho de $u$ até $v$. O ciclo será o mesmo caminho, porém com uma aresta adicional, voltando para $u$.
 
 ## Problemas recomendados
 - <a href="https://cses.fi/problemset/task/1666" target="_blank">CSES - Building Roads</a>

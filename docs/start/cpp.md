@@ -42,7 +42,7 @@ Para mais informações:
 
 - cplusplus.com: <a href="https://cplusplus.com/" target="_blank">https://cplusplus.com/</a>
 
-## Lista de Exercícios
+## Problemas recomendados
 
 - <a href="https://atcoder.jp/contests/abc398/tasks/abc398_a" target="_blank">AtCoder - Doors in the Center</a>
 - <a href="https://atcoder.jp/contests/abc397/tasks/abc397_a" target="_blank">AtCoder - Thermometer</a>
